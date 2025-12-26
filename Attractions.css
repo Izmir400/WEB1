@@ -1,0 +1,153 @@
+  body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fd;
+      color: #222;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.45)), url('gjuhadoli.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 140px 20px;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3.5rem;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+    }
+    .container {
+      max-width: 1180px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    .place {
+      display: flex;
+      flex-direction: row;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      margin-bottom: 50px;
+      transition: all 0.4s ease;
+    }
+    .place:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+    }
+    .place .image {
+      flex: 0 0 50%;
+      height: 380px;
+    }
+    .place .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .place .content {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .content h2 {
+      margin: 0 0 15px 0;
+      color: #0d47a1;
+      font-size: 2.4rem;
+    }
+    footer {
+      background: #0d47a1;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+    @media (max-width: 900px) {
+      .place { flex-direction: column; }
+      .place .image { height: 300px; flex: 0 0 auto; }
+      header h1 { font-size: 2.6rem; }
+      .content { padding: 30px; }
+    }
+/* Navigacion Sticky */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 40px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background: #f39c12;
+  color: #000;
+}
+
+nav ul li a.active {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* Përmbajtja */
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  color: #eee;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  padding: 30px 20px;
+  color: #ccc;
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid #444;
+}
+
+/* Responsive për mobile */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 20px;
+  }
+}

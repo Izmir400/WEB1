@@ -1,0 +1,317 @@
+/* Reset & bazë */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.h1{
+  text-align: center;       /* e qendron horizontalisht */
+  margin-top: 40px;         /* hapësirë sipër */
+  font-size: 48px;          /* madhësia e tekstit */
+  color: #f39c12;           /* ngjyra e titullit */
+  text-shadow: 0 0 10px rgba(255,255,255,0.3); /* efekt i lehtë */
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: url("Shkodra1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  line-height: 1.7;
+  animation: fadeIn 2s ease-in;
+}
+
+/* Overlay për lexueshmëri */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+/* Navigacion Sticky */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 40px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+  background: #f39c12;
+  color: #000;
+}
+
+nav ul li a.active {
+  background: #e74c3c;
+  color: #fff;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.hero h1 {
+  font-size: 64px;
+  animation: glow 2s infinite alternate;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 22px;
+  max-width: 800px;
+  margin: 20px auto;
+  animation: fadeInText 3s ease-in;
+}
+
+/* Përmbajtja */
+.content {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.content h2, .content h3, .content h4 {
+  text-align: center;
+  color: #f39c12;
+  margin: 30px 0 15px;
+}
+
+.content p {
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #eee;
+}
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  padding: 40px 20px;
+  color: #ccc;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+  margin: 15px;
+}
+
+.footer-column h4 {
+  color: #f39c12;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin: 6px 0;
+}
+
+.footer-column ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #f39c12;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+/* Animacione */
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #00f;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px #0ff;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive për mobile */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.image-row {
+  display: flex;              /* vendos imazhet në rresht */
+  justify-content: center;    /* qendron ato në mes */
+  gap: 20px;                  /* hapësirë mes imazheve */
+  margin: 30px 0;
+}
+
+.image-row img {
+  width: 30%;                 /* secili imazh merr 30% të gjerësisë */
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.image-row img:hover {
+  transform: scale(1.05);     /* efekt kur kalon miun sipër */
+}
+.image-aside {
+  display: flex;
+  flex-direction: column;   /* imazhet njëra mbi tjetrën */
+  gap: 20px;
+  position: absolute;       /* vendoset në krah */
+  right: 20px;
+  top: 150px;
+  width: 25%;
+}
+
+.image-aside img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.image-aside img:hover {
+  transform: scale(1.05);
+}
+main {
+  width: 70%;
+  margin-left: 20px;
+}
+footer {
+  background: #2c3e50;
+  padding: 40px 20px;
+  color: #ccc;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+  margin: 15px;
+}
+
+.footer-column h4 {
+  color: #f39c12;
+  margin-bottom: 10px;
+}
+
+.footer-gallery {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-gallery img {
+  width: 30%;              /* secili imazh merr 30% të kolonës */
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.footer-gallery img:hover {
+  transform: scale(1.05);
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin: 6px 0;
+}
+
+.footer-column ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #f39c12;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  font-size: 14px;
+}
